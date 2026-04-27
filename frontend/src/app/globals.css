@@ -1,0 +1,105 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ---- Tokens (same as main GRC) ---- */
+:root {
+  --color-base: #1C2B3A;
+  --color-surface: #FFFFFF;
+  --color-subtle: #F1F3F5;
+  --color-border: #DDE1E7;
+  --color-text: #1A1A1A;
+  --color-muted: #6B7280;
+  --color-success: #2D6A4F;
+  --color-warning: #92570E;
+  --color-danger: #9B1C1C;
+  --color-base-soft: rgba(28, 43, 58, 0.08);
+  --color-base-soft-strong: rgba(28, 43, 58, 0.1);
+  --color-warning-soft: rgba(146, 87, 14, 0.1);
+  --color-warning-soft-light: rgba(146, 87, 14, 0.08);
+  --color-danger-soft: rgba(155, 28, 28, 0.1);
+  --color-danger-soft-light: rgba(155, 28, 28, 0.03);
+  --color-danger-border-soft: rgba(155, 28, 28, 0.3);
+  --color-success-soft: rgba(45, 106, 79, 0.1);
+  --color-overlay: rgba(28, 43, 58, 0.5);
+
+  --color-status-draft: #64748B;
+  --color-status-review: #EAB308;
+  --color-status-approval: #F59E0B;
+  --color-status-approved: #3B82F6;
+  --color-status-published: #10B981;
+  --color-status-expired: #F43F5E;
+  --color-status-archived: #6B7280;
+
+  --color-text-inverse: #FFFFFF;
+  --radius-md: 6px;
+  --radius-lg: 8px;
+  --space-2: 8px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+}
+
+@layer base {
+  html { @apply bg-white text-slate-800; }
+  body {
+    @apply min-h-screen bg-slate-50 text-slate-800 antialiased;
+    font-family: 'Poppins', system-ui, sans-serif;
+  }
+  h1 { @apply text-2xl font-semibold text-slate-900 tracking-tight; }
+  h2 { @apply text-xl font-semibold text-slate-800; }
+  h3 { @apply text-lg font-semibold text-slate-800; }
+  h4 { @apply text-base font-medium text-slate-700; }
+}
+
+@layer components {
+  /* Cards */
+  .card { @apply rounded-xl border border-slate-200 bg-white p-6 shadow-card; }
+  .stat-card { @apply rounded-xl border border-slate-200 bg-white p-5 shadow-card; }
+  .stat-label { @apply text-xs font-medium uppercase tracking-wider text-slate-500; }
+  .stat-value { @apply text-2xl font-bold text-slate-900 mt-1; }
+
+  /* Buttons */
+  .btn { @apply inline-flex items-center justify-center gap-2 rounded-lg font-medium transition-colors focus:outline-none focus:ring-2 focus:ring-offset-2; }
+  .btn-primary { @apply btn bg-primary-600 px-4 py-2.5 text-sm text-white hover:bg-primary-700 focus:ring-primary-500; }
+  .btn-secondary { @apply btn border border-slate-300 bg-white px-4 py-2.5 text-sm text-slate-700 hover:bg-slate-50 hover:border-slate-400 focus:ring-slate-400; }
+  .btn-danger { @apply btn bg-rose-600 px-4 py-2.5 text-sm text-white hover:bg-rose-700 focus:ring-rose-500; }
+  .btn-success { @apply btn bg-emerald-600 px-4 py-2.5 text-sm text-white hover:bg-emerald-700 focus:ring-emerald-500; }
+
+  /* Badges */
+  .badge { @apply inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-medium; }
+  .badge-primary { @apply badge bg-primary-50 text-primary-700; }
+  .badge-success { @apply badge bg-emerald-50 text-emerald-700; }
+  .badge-warning { @apply badge bg-amber-50 text-amber-700; }
+  .badge-danger { @apply badge bg-rose-50 text-rose-700; }
+
+  /* Inputs */
+  .input { @apply block w-full rounded-lg border border-slate-300 bg-white px-4 py-2.5 text-slate-800 placeholder-slate-400 transition-colors focus:border-primary-500 focus:outline-none focus:ring-2 focus:ring-primary-500/20; }
+  .label { @apply block text-sm font-medium text-slate-700 mb-1.5; }
+
+  /* Tables */
+  .table { @apply w-full text-sm; }
+  .table thead { @apply bg-slate-50 border-b border-slate-200; }
+  .table th { @apply px-4 py-3 text-left text-xs font-semibold uppercase tracking-wider text-slate-500; }
+  .table td { @apply px-4 py-3 text-slate-700 border-b border-slate-100; }
+  .table tbody tr { @apply transition-colors hover:bg-slate-50; }
+
+  /* Tabs */
+  .tabs { @apply flex gap-1 p-1 bg-slate-100 rounded-lg border border-slate-200; }
+  .tab { @apply px-4 py-2 text-sm font-medium text-slate-500 rounded-md transition-all hover:text-slate-700 hover:bg-white; }
+  .tab-active { @apply bg-white text-primary-700 shadow-sm; }
+
+  /* Top nav */
+  .top-nav {
+    background: var(--color-base);
+    color: var(--color-text-inverse);
+  }
+
+  /* CW classes */
+  .cw-card { background: var(--color-surface); border: 1px solid var(--color-border); border-radius: var(--radius-lg); }
+  .cw-text-default { color: var(--color-text); }
+  .cw-text-muted { color: var(--color-muted); }
+  .cw-text-success { color: var(--color-success); }
+  .cw-text-warning { color: var(--color-warning); }
+  .cw-text-danger { color: var(--color-danger); }
+}

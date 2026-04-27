@@ -1,0 +1,53 @@
+# ---------- Secrets / env ----------
+# Never commit env files — they hold OpenAI keys, GRC service credentials,
+# tenant slugs etc. Each contributor copies the matching .env.example and
+# fills in their own values.
+.env
+.env.local
+.env.development
+.env.production
+*.env
+!.env.example
+!*.env.example
+
+# ---------- Python ----------
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+.venv/
+venv/
+env/
+.eggs/
+*.egg-info/
+*.egg
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# ---------- Node / Next.js ----------
+node_modules/
+.next/
+out/
+build/
+dist/
+.turbo/
+*.tsbuildinfo
+next-env.d.ts
+
+# ---------- Logs + run state ----------
+# agent-server.log + agent_server.out.log are noisy local-dev logs.
+# agentic_runs.json holds full run history with OpenAI outputs and is
+# regenerated as soon as you trigger a new run — no value in committing.
+backend/ai_agent_server/logs/*.log
+backend/ai_agent_server/logs/agentic_runs.json
+*.log
+
+# ---------- IDE / OS ----------
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.swp
+*.swo

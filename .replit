@@ -1,0 +1,26 @@
+run = "bash start.sh"
+entrypoint = "start.sh"
+modules = ["python-3.11", "nodejs-20"]
+
+# Replit exposes one HTTP port externally. We forward 3100 (the Next.js UI)
+# as the public URL; the backend on 4100 stays internal and is reachable
+# from the UI via fetch('http://127.0.0.1:4100/...').
+[[ports]]
+localPort = 3100
+externalPort = 80
+
+[[ports]]
+localPort = 4100
+externalPort = 4100
+
+[env]
+# Defaults — override in Replit's Secrets pane (left sidebar > Tools > Secrets)
+PYTHONUNBUFFERED = "1"
+NEXT_TELEMETRY_DISABLED = "1"
+
+[nix]
+channel = "stable-24_05"
+
+[deployment]
+run = ["bash", "start.sh"]
+deploymentTarget = "cloudrun"
